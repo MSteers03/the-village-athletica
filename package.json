@@ -10,15 +10,15 @@
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.3.5",
-        "autoprefixer": "^10.6.2",
-        "baseline-browser-mapping": "^2.11.37",
+        "autoprefixer": "^10.7.1",
+        "baseline-browser-mapping": "^2.11.41",
         "concurrently": "^10.0.7",
         "cross-env": "^10.1.0",
         "laravel-vite-plugin": "^3.2.1",
         "postcss": "^8.5.33",
         "tailwindcss": "^4.3.5",
-        "vite": "^8.3.6",
-        "vitest": "^5.1.0"
+        "vite": "^8.4.0",
+        "vitest": "^5.1.2"
     },
     "dependencies": {
         "@tailwindcss/postcss": "^4.3.5",
