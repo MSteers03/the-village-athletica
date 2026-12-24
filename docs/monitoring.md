@@ -24,6 +24,7 @@ with `"status": "fail"` when any check fails.
 | `views` | The home, pricing, timetable or contact page throws while rendering. |
 | `mail_config` | `MAIL_MAILER` isn't `resend` (e.g. `log` silently drops form emails), the Resend key is missing, or `MAIL_FROM_ADDRESS` isn't real. |
 | `recaptcha_config` | Either reCAPTCHA key is missing, so the contact form rejects every submission. |
+| `cache` | The cache store can't be written. The form rate limiter keeps its counts there, so every form submission would fail. |
 | `resend` (deep) | Resend rejects the API key, or the sending domain is no longer verified. |
 | `recaptcha` (deep) | Google rejects the reCAPTCHA secret key. |
 

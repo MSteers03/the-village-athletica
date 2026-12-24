@@ -21,6 +21,9 @@ return Application::configure(basePath: dirname(__DIR__))
                     Request::HEADER_X_FORWARDED_PROTO |
                     Request::HEADER_X_FORWARDED_AWS_ELB
         );
+
+        // Send HSTS on every response, including error pages.
+        $middleware->append(\App\Http\Middleware\StrictTransportSecurity::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

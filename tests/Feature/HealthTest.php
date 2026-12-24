@@ -18,6 +18,7 @@ it('reports ok without details to the public', function () {
         ->assertOk()
         ->assertJsonPath('status', 'ok')
         ->assertJsonPath('checks.views', true)
+        ->assertJsonPath('checks.cache', true)
         ->assertHeader('Cache-Control', 'no-store, private');
 });
 
@@ -82,4 +83,12 @@ it('reports maintenance mode', function () {
     } finally {
         putenv('MAINTENANCE_MODE');
     }
+});
+
+it('fails when the cache store used by form rate limiting is broken', function () {
+    config(['cache.default' => 'null']);
+
+    $this->getJson('/health', ['Authorization' => 'Bearer kuma-token'])
+        ->assertStatus(503)
+        ->assertJsonPath('checks.cache.ok', false);
 });
