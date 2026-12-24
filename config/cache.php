@@ -48,8 +48,10 @@ return [
 
         'file' => [
             'driver' => 'file',
-            'path' => storage_path('framework/cache/data'),
-            'lock_path' => storage_path('framework/cache/data'),
+            // Vercel's filesystem is read-only apart from /tmp, so vercel.json
+            // points this at /tmp/cache.
+            'path' => env('CACHE_FILE_PATH', storage_path('framework/cache/data')),
+            'lock_path' => env('CACHE_FILE_PATH', storage_path('framework/cache/data')),
         ],
 
         'memcached' => [

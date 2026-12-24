@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
 use Throwable;
 
 /**
@@ -50,6 +52,7 @@ class HealthController extends Controller
             'assets' => $this->checkAssets(),
             'views' => $this->checkViews(),
             'mail_config' => $this->checkMailConfig(),
+            'cache' => $this->checkCache(),
             'recaptcha_config' => $this->check(
                 fn () => filled(config('services.recaptcha.site_key')) && filled(config('services.recaptcha.secret_key')),
                 'RECAPTCHA_SITE_KEY or RECAPTCHA_SECRET_KEY is not set, the contact form will reject every submission'
@@ -91,6 +94,27 @@ class HealthController extends Controller
             }
 
             return true;
+        });
+    }
+
+    /**
+     * The form rate limiter keeps its counts in the cache, so if the cache
+     * store can't be written every form submission fails with a 500.
+     */
+    private function checkCache(): array
+    {
+        return $this->check(function () {
+            $key = 'health-check|'.Str::random(16);
+            $value = Str::random(16);
+
+            try {
+                Cache::put($key, $value, 10);
+
+                return Cache::get($key) === $value
+                    ?: 'The "'.config('cache.default').'" cache store did not return what was written, form rate limiting will fail';
+            } finally {
+                Cache::forget($key);
+            }
         });
     }
 
