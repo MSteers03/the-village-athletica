@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Cloudinary\Cloudinary;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -24,7 +25,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Cloudinary client for cloudinary() (app/helpers.php), built from
+        // CLOUDINARY_URL, or from CLOUDINARY_KEY, CLOUDINARY_SECRET and
+        // CLOUDINARY_CLOUD_NAME when that isn't set (see config/cloudinary.php).
+        $this->app->singleton(Cloudinary::class, fn ($app) => new Cloudinary($app['config']->get('cloudinary.cloud_url')));
     }
 
     /**
