@@ -8,11 +8,19 @@ use App\Http\Controllers\HealthController;
 
 // Maintenance mode routes (always accessible)
 Route::get('/maintenance', [App\Http\Controllers\MaintenanceController::class, 'show'])->name('maintenance');
-Route::post('/maintenance/contact', [App\Http\Controllers\MaintenanceController::class, 'submitContactForm'])->name('maintenance.contact');
+Route::post('/maintenance/contact', [App\Http\Controllers\MaintenanceController::class, 'submitContactForm'])
+    ->middleware('throttle:forms')
+    ->name('maintenance.contact');
 
-Route::post('/membership-inquiry', [App\Http\Controllers\MembershipInquiryController::class, 'submit'])->name('membership.inquiry');
+// Form endpoints are rate limited per visitor (see AppServiceProvider) so they
+// can't be used to flood the inbox or run up Resend and reCAPTCHA usage.
+Route::post('/membership-inquiry', [App\Http\Controllers\MembershipInquiryController::class, 'submit'])
+    ->middleware('throttle:forms')
+    ->name('membership.inquiry');
 
-Route::post('/contact-submit', [ContactFormController::class, 'submit'])->name('contact.submit');
+Route::post('/contact-submit', [ContactFormController::class, 'submit'])
+    ->middleware('throttle:forms')
+    ->name('contact.submit');
 
 // Uptime monitoring, outside the maintenance group so it reports maintenance
 // mode rather than being masked by it.
